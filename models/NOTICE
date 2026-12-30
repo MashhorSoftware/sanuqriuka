@@ -1,0 +1,20 @@
+Quran Hifz app: the second checker's models
+Copyright (c) 2025 obadx (Quran Muaalem: https://github.com/obadx/quran-muaalem,
+model https://huggingface.co/obadx/muaalem-model-v3_2). Licensed under the Quran Muaalem
+License (QML) Version 1.0: see LICENSE.
+
+Changed by Mashhor Software (2026):
+- muaalem_int8.onnx: obadx/muaalem-model-v3_2 converted to ONNX and quantized to int8.
+- muaalem_small_int8.onnx: a smaller model derived from it for slow phones: 12 of its 24
+  layers kept, trained to give the full model's answers (distillation), converted to ONNX
+  and quantized to int8.
+
+The notice of the License's Section 2.1:
+
+EN: "This Quranic Teacher is an artificial-intelligence model that may make mistakes. It is
+intended for assistance only and must not be relied upon. It is not a replacement for a
+proficient, authorized teacher, because the Quran is only received through oral
+transmission (mushafahah)."
+
+AR: "هذا المعلّم القرآني نموذج ذكاء اصطناعي قد يخطئ؛ فهو للإعانة فقط ولا يُعتمد عليه، وليس
+بديلاً عن معلّمٍ مُتقِنٍ مُجاز؛ لأنّ القرآن لا يُؤخذ إلا بالمشافهة."
