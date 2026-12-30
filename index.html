@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نزّل سنقرئك: حفظ ومراجعة القرآن</title>
+<meta name="description" content="تطبيق سنقرئك لتلاوة القرآن وختمه وحفظه ومراجعته، يسمع تلاوتك بالذكاء الاصطناعي وينبّهك على الخطأ. لأندرويد وآيفون وكمبيوتر ويندوز.">
+<meta name="theme-color" content="#1f6040">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="سنقرئك: حفظ ومراجعة القرآن">
+<meta property="og:description" content="يسمع تلاوتك بالذكاء الاصطناعي وينبّهك على الخطأ. مجاني، لأندرويد وآيفون وكمبيوتر ويندوز.">
+<meta property="og:url" content="https://mashhorsoftware.github.io/sanuqriuka/">
+<meta property="og:image" content="https://mashhorsoftware.github.io/sanuqriuka/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  /* Readex Pro: SIL Open Font License, OFL-readexpro.txt */
+  @font-face { font-family: "Readex Pro"; src: url(readexpro.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+  :root {
+    --field: #296f47; --field-deep: #174b31; --green: #1b5a3a; --page: #fffbf2; --gold: #f2c14e;
+    --ground: #f6faf1; --ink: #1b211d; --soft: #55605a; --rule: #d9e2d3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ground: #131714; --ink: #e6ebe7; --soft: #a4aea8; --rule: #2b332e; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--ground); color: var(--ink); font: 400 17px/1.8 "Readex Pro", "Segoe UI", Tahoma, sans-serif; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  .top { background: linear-gradient(160deg, var(--field), var(--field-deep)); color: var(--page); }
+  .top-in { max-width: 1040px; margin: 0 auto; padding: 44px 20px 52px; display: grid; gap: 40px; justify-items: center; }
+  .words { width: 100%; max-width: 480px; }
+  .logo { display: block; width: min(100%, 400px); height: auto; }
+  .what { margin-top: 22px; font-size: 1.12rem; line-height: 1.85; text-wrap: pretty; }
+  .free { margin-top: 16px; font-size: .95rem; color: #dbe8df; }
+
+  /* the three devices, on a page as the logo's; the gold ribbon marks the visitor's own */
+  .devices { list-style: none; padding: 0; margin-top: 26px; background: var(--page); color: #1b211d; border-radius: 6px; }
+  .devices li { position: relative; }
+  .devices li + li { border-top: 1px solid #e6e0d0; }
+  .devices a { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 22px; color: inherit; text-decoration: none; }
+  .devices .name { flex: 1; font-weight: 600; font-size: 1.08rem; line-height: 1.5; }
+  .devices .from { display: block; font-weight: 400; font-size: .88rem; color: #5a635d; }
+  .devices .go { flex: none; min-width: 92px; padding: 7px 16px; border-radius: 99px; text-align: center; font-weight: 600; font-size: .95rem;
+                 color: var(--green); box-shadow: inset 0 0 0 1.5px var(--green); }
+  .devices a:hover .go { background: #e6efe3; }
+  .devices .mine a { min-height: 92px; padding-inline-start: 52px; }
+  .devices .mine .go, .devices .mine a:hover .go { background: var(--green); color: var(--page); }
+  .devices .mine::before { content: ""; position: absolute; top: -8px; bottom: 14px; inset-inline-start: 20px; width: 16px; background: var(--gold);
+                           clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 9px), 0 100%); }
+
+  .phone { display: block; width: min(66vw, 270px); height: auto; border-radius: 26px; border: 6px solid #0f3522; }
+
+  .pc, .end { max-width: 680px; margin: 0 auto; padding: 52px 20px 0; }
+  h2 { font-size: 1.4rem; font-weight: 700; line-height: 1.5; }
+  .pc > p { margin-top: 10px; }
+  .get { display: inline-block; margin-top: 20px; padding: 12px 26px; border-radius: 99px; background: var(--green); color: var(--page);
+         font-weight: 600; text-decoration: none; }
+  .get:hover { background: #164b30; }
+  .size { display: block; margin-top: 8px; font-size: .9rem; color: var(--soft); }
+  .steps { margin-top: 30px; padding-inline-start: 1.5em; }
+  .steps li { padding-inline-start: 6px; }
+  .steps li + li { margin-top: 18px; }
+  .steps li::marker { font-weight: 700; }
+  bdi { font-weight: 600; white-space: nowrap; }
+
+  /* the warning as Windows draws it, small: what to press is ringed in gold */
+  .warn { direction: ltr; text-align: left; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .warn div { background: #0b63b5; color: #fff; padding: 14px 14px 12px; font: 400 12px/1.5 "Segoe UI", system-ui, sans-serif; min-height: 142px;
+              display: flex; flex-direction: column; align-items: flex-start; }
+  .warn b { font-weight: 400; font-size: 15px; line-height: 1.35; margin-bottom: 8px; }
+  .warn u, .warn i { font-style: normal; }
+  .warn i { margin-top: auto; align-self: flex-end; padding: 3px 12px; border: 1px solid #fff; }
+  .warn .press { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  .notes { margin-top: 30px; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .notes li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .notes strong { display: block; font-weight: 600; }
+  .end { padding-bottom: 48px; }
+  .end p + p { margin-top: 12px; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 30px; font-size: .92rem; }
+  .links a { color: inherit; }
+  [hidden] { display: none !important; }
+
+  @media (min-width: 860px) {
+    .top-in { grid-template-columns: 1fr auto; align-items: center; justify-items: start; gap: 72px; padding: 60px 32px; min-height: 88vh; }
+    .phone { width: auto; height: min(74vh, 660px); }
+    .what { font-size: 1.22rem; }
+  }
+  @media (max-width: 420px) {
+    .warn { grid-template-columns: 1fr; }
+    .warn div { min-height: 120px; }
+    .devices a { padding-inline: 16px; }
+    .devices .mine a { padding-inline-start: 46px; }
+    .devices .go { min-width: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="words">
+      <h1><img class="logo" src="logo.png" width="720" height="142" alt="سنقرئك"></h1>
+      <p class="what">تطبيق لتلاوة القرآن وختمه وحفظه ومراجعته، يسمع تلاوتك بالذكاء الاصطناعي وينبّهك على الخطأ.</p>
+      <ul class="devices" id="devices">
+        <li data-for="android"><a href="https://play.google.com/store/apps/details?id=com.sanuqriuka.android">
+          <span class="name">أندرويد<span class="from">من Google Play</span></span><span class="go">نزّل</span></a></li>
+        <li data-for="ios"><a href="https://apps.apple.com/app/id6852560276">
+          <span class="name">آيفون وآيباد<span class="from">من App Store</span></span><span class="go">نزّل</span></a></li>
+        <li data-for="windows"><a href="#pc" id="pcRow">
+          <span class="name">كمبيوتر ويندوز<span class="from">ويندوز 10 و11</span></span><span class="go">نزّل</span></a></li>
+      </ul>
+      <p class="free">مجاني، ويعمل دون إنترنت بعد تحميل الملفات.</p>
+    </div>
+    <img class="phone" src="reciting.webp" width="640" height="1279" alt="صفحة من المصحف في التطبيق: تظهر الكلمات كلما قرأتها، والكلمة الخاطئة بالأحمر">
+  </div>
+</header>
+
+<main>
+<section class="pc" id="pc">
+  <h2>تثبيت نسخة الكمبيوتر</h2>
+  <p id="fromPhone" hidden>أنت الآن على جوال. افتح هذه الصفحة من الكمبيوتر لتنزّل الملف عليه.</p>
+  <a class="get" id="pcGet" href="https://github.com/MashhorSoftware/quran-hifz-models/releases/tag/app">نزّل نسخة الكمبيوتر</a>
+  <span class="size" id="pcSize">ويندوز 10 و11، ويحتاج إلى ميكروفون.</span>
+
+  <ol class="steps">
+    <li>نزّل الملف وافتحه. إن قال المتصفح إن الملف غير شائع، فاختر الاحتفاظ به (<bdi>Keep</bdi>).</li>
+    <li>قد تظهر رسالة زرقاء من ويندوز. اضغط <bdi>More info</bdi> أي «معلومات أكثر»، ثم <bdi>Run anyway</bdi> أي «شغّله على أي حال».
+      <div class="warn" aria-hidden="true">
+        <div><b>Windows protected your PC</b><u class="press">More info</u><i>Don't run</i></div>
+        <div><b>Windows protected your PC</b><span>Publisher: Unknown publisher</span><i class="press">Run anyway</i></div>
+      </div></li>
+    <li>عند أول فتح ينزّل التطبيق صفحات المصحف ونماذج الاستماع، نحو 550 ميجا، مرة واحدة.</li>
+  </ol>
+
+  <ul class="notes">
+    <li><strong>لماذا تظهر الرسالة الزرقاء؟</strong> لأن البرنامج غير موقّع رقميًا بعد، فلا يعرف ويندوز ناشره. لا تنزّله إلا من هذه الصفحة.</li>
+    <li><strong>لم تجد زر التشغيل؟</strong> بعض أجهزة ويندوز 11 تمنع البرامج غير الموقّعة تمامًا («التحكم الذكي في التطبيقات»). على هذه الأجهزة استخدم نسخة الجوال.</li>
+  </ul>
+</section>
+
+<footer class="end">
+  <p>اختياري: يمكنك أن تساهم بصوتك في تطوير التطبيق، من الإعدادات.</p>
+  <p>نفعنا الله به وإياكم والمسلمين، وجزاكم الله خيرًا.</p>
+  <nav class="links">
+    <a href="https://mashhorsoftware.github.io/quran-hifz-models/privacy/">سياسة الخصوصية</a>
+    <a href="https://mashhorsoftware.github.io/quran-hifz-models/delete/">حذف بياناتك</a>
+    <a href="mailto:sanuqriuka.app@gmail.com">راسلنا</a>
+  </nav>
+</footer>
+</main>
+
+<script>
+(function () {
+  // the visitor's own device first, with the ribbon; none known: the three as they are
+  var ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  var me = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/.test(ua) || touchMac ? 'ios' : /Windows NT/.test(ua) ? 'windows' : '';
+  var list = document.getElementById('devices'), mine = me && list.querySelector('[data-for="' + me + '"]');
+  if (mine) {
+    mine.classList.add('mine');
+    list.insertBefore(mine, list.firstChild);
+    mine.querySelector('.name').firstChild.nodeValue += ' (جهازك)';
+  }
+  if (me === 'android' || me === 'ios') {
+    document.getElementById('fromPhone').hidden = false;
+    document.querySelector('#pcRow .go').textContent = 'التفاصيل';
+  }
+
+  // the newest PC version, whatever its number; not reached: the button keeps the page of all the files
+  var get = document.getElementById('pcGet'), row = document.getElementById('pcRow');
+  fetch('https://api.github.com/repos/MashhorSoftware/quran-hifz-models/releases/tags/app').then(function (r) { return r.json(); }).then(function (rel) {
+    var x = (rel.assets || []).map(function (a) { return { a: a, v: /^sanuqriuka-setup-([\d.]+)\.exe$/.exec(a.name) }; })
+      .filter(function (y) { return y.v; }).sort(function (p, q) { return q.a.id - p.a.id; })[0];
+    if (!x) return;
+    get.href = x.a.browser_download_url;
+    document.getElementById('pcSize').textContent =
+      'النسخة ' + x.v[1] + '، ' + Math.round(x.a.size / 1e6) + ' ميجا. ويندوز 10 و11، ويحتاج إلى ميكروفون.';
+    if (me === 'windows') { // the file at once, and down to its steps
+      row.href = get.href;
+      row.addEventListener('click', function () { setTimeout(function () { document.getElementById('pc').scrollIntoView(); }, 300); });
+    }
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
