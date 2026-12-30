@@ -2,10 +2,24 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>
+  // One link for every device: Android to Google Play, iPhone and iPad to the App Store, a computer to this page.
+  // "?page" shows it on a phone too. The page stays hidden while the store opens, and is there on coming back.
+  (function () {
+    var ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1, root = document.documentElement;
+    var me = window.device = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/.test(ua) || touchMac ? 'ios' : /Windows NT/.test(ua) ? 'windows' : '';
+    var store = { android: 'https://play.google.com/store/apps/details?id=com.sanuqriuka.android', ios: 'https://apps.apple.com/app/id6852560276' }[me];
+    if (!store || /bot|crawl|spider|preview/i.test(ua) || /[?&]page\b/.test(location.search)) return;
+    root.className = 'leaving';
+    setTimeout(function () { root.className = ''; }, 2500);
+    location.replace(store);
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نزّل سنقرئك: حفظ ومراجعة القرآن</title>
+<title>سنقرئك: حفظ ومراجعة القرآن</title>
 <meta name="description" content="تطبيق سنقرئك لتلاوة القرآن وختمه وحفظه ومراجعته، يسمع تلاوتك بالذكاء الاصطناعي وينبّهك على الخطأ. لأندرويد وآيفون وكمبيوتر ويندوز.">
-<meta name="theme-color" content="#1f6040">
+<meta name="theme-color" content="#0f3f2b">
+<meta name="color-scheme" content="light only">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:title" content="سنقرئك: حفظ ومراجعة القرآن">
@@ -17,175 +31,348 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="readexpro.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* Readex Pro: SIL Open Font License, OFL-readexpro.txt */
+  /* Readex Pro, and Amiri Quran for the dua: SIL Open Font License, OFL-readexpro.txt, OFL-amiriquran.txt */
+  @font-face { font-family: "Amiri Quran"; src: url(amiriquran.woff2) format("woff2"); font-display: swap; }
   @font-face { font-family: "Readex Pro"; src: url(readexpro.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
-  :root {
-    --field: #296f47; --field-deep: #174b31; --green: #1b5a3a; --page: #fffbf2; --gold: #f2c14e;
-    --ground: #f6faf1; --ink: #1b211d; --soft: #55605a; --rule: #d9e2d3;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --ground: #131714; --ink: #e6ebe7; --soft: #a4aea8; --rule: #2b332e; }
-  }
+  /* one soft green, from night at the top to light at the pages and back; gold only on the logo's bookmark and small marks (the user: no strong yellow) */
+  :root { --night: #0d3a27; --deep: #155237; --field: #1f7048; --leaf: #46a56f; --mint: #d5f0dc; --dawn: #f0f9f1; --gold: #f2c14e; --cream: #fffbf2;
+          --ink: #123527; --soft: #41614f; }
   * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { background: var(--ground); color: var(--ink); font: 400 17px/1.8 "Readex Pro", "Segoe UI", Tahoma, sans-serif; }
-  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .leaving body { visibility: hidden; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--night); }
+  body { color: var(--ink); font: 400 17px/1.85 "Readex Pro", "Segoe UI", Tahoma, sans-serif; background: var(--dawn); overflow-x: clip; }
+  img, svg { display: block; } img { height: auto; }
+  h1, h2 { font-weight: 700; text-wrap: balance; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-inline: 22px; position: relative; }
+  .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+  .phone { border: 7px solid #0c3022; border-radius: 34px; background: #f7fbf1; box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 50px 90px -30px rgba(8,50,32,.55); }
 
-  .top { background: linear-gradient(160deg, var(--field), var(--field-deep)); color: var(--page); }
-  .top-in { max-width: 1040px; margin: 0 auto; padding: 44px 20px 52px; display: grid; gap: 40px; justify-items: center; }
-  .words { width: 100%; max-width: 480px; }
-  .logo { display: block; width: min(100%, 400px); height: auto; }
-  .what { margin-top: 22px; font-size: 1.12rem; line-height: 1.85; text-wrap: pretty; }
-  .free { margin-top: 16px; font-size: .95rem; color: #dbe8df; }
+  .hero { position: relative; overflow: hidden; color: var(--cream); text-align: center;
+          background: linear-gradient(180deg, var(--night) 0%, var(--deep) 26%, var(--field) 48%, var(--leaf) 66%, #a5dcb8 82%, var(--dawn) 100%); }
+  .stars { position: absolute; inset: 0 0 38%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M48 14l10 10h14v14l10 10-10 10v14H58L48 82 38 72H24V58L14 48l10-10V24h14zM48 0v14M48 82v14M0 48h14M82 48h14'/%3E%3C/svg%3E") 50% 0/96px; opacity: .1; -webkit-mask: radial-gradient(75% 80% at 50% 0, #000, transparent); mask: radial-gradient(75% 80% at 50% 0, #000, transparent); }
+  .hero .a { width: 1000px; height: 1000px; inset: 24% auto auto 50%; margin-left: -500px; background: radial-gradient(closest-side, rgba(150,236,188,.5), rgba(170,235,205,.22) 52%, transparent); mix-blend-mode: screen; }
+  .hero .b { width: 760px; height: 760px; top: -260px; right: -240px; background: radial-gradient(closest-side, rgba(88,199,138,.6), transparent); }
+  .hero .c { width: 640px; height: 600px; top: 40px; left: -320px; background: radial-gradient(closest-side, rgba(40,170,150,.5), transparent); }
+  .hero .wrap { padding-top: 104px; }
+  /* the bar: glass over the page, always at hand */
+  .bar { position: fixed; z-index: 20; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; width: calc(100% - 24px); max-width: 1240px; padding: 9px 20px; border-radius: 20px; color: var(--cream);
+         background: linear-gradient(135deg, rgba(10,54,36,.93), rgba(24,98,65,.88)); border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 40px -20px rgba(4,30,19,.8);
+         -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+  .brand img { width: 150px; }
+  .to { display: none; }
+  .to a { padding: 6px 14px; border-radius: 12px; text-decoration: none; font-size: .98rem; color: #e3f2e8; transition: background .2s; }
+  .to a:hover { background: rgba(255,255,255,.13); color: #fff; }
+  .load { margin-inline-start: auto; padding: 8px 20px; border-radius: 14px; font-weight: 700; font-size: .98rem; text-decoration: none; color: #0f3b28; background: linear-gradient(135deg, #fff, #cfeedb); transition: transform .2s; white-space: nowrap; }
+  .load:hover { transform: translateY(-2px); }
+  [id] { scroll-margin-top: 96px; }
+  h1 { margin-top: 0; font-size: clamp(2.15rem, 9.6vw, 4rem); line-height: 1.4; text-shadow: 0 4px 40px rgba(5,35,22,.35); }
+  .lead { margin: 12px auto 0; max-width: 35em; font-size: clamp(1.05rem, 4.4vw, 1.25rem); color: #e6f3ea; text-wrap: balance; }
 
-  /* the three devices, on a page as the logo's; the gold ribbon marks the visitor's own */
-  .devices { list-style: none; padding: 0; margin-top: 26px; background: var(--page); color: #1b211d; border-radius: 6px; }
-  .devices li { position: relative; }
-  .devices li + li { border-top: 1px solid #e6e0d0; }
-  .devices a { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 22px; color: inherit; text-decoration: none; }
-  .devices .name { flex: 1; font-weight: 600; font-size: 1.08rem; line-height: 1.5; }
-  .devices .from { display: block; font-weight: 400; font-size: .88rem; color: #5a635d; }
-  .devices .go { flex: none; min-width: 92px; padding: 7px 16px; border-radius: 99px; text-align: center; font-weight: 600; font-size: .95rem;
-                 color: var(--green); box-shadow: inset 0 0 0 1.5px var(--green); }
-  .devices a:hover .go { background: #e6efe3; }
-  .devices .mine a { min-height: 92px; padding-inline-start: 52px; }
-  .devices .mine .go, .devices .mine a:hover .go { background: var(--green); color: var(--page); }
-  .devices .mine::before { content: ""; position: absolute; top: -8px; bottom: 14px; inset-inline-start: 20px; width: 16px; background: var(--gold);
-                           clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 9px), 0 100%); }
+  /* the three stores, large, first thing on the page; the visitor's own is the light one */
+  .stores { list-style: none; padding: 0; display: grid; gap: 14px; margin: 32px auto 0; max-width: 420px; }
+  .store { display: flex; align-items: center; gap: 18px; min-height: 78px; padding: 12px 26px; border-radius: 22px; text-align: start; text-decoration: none; color: #fff;
+           background: linear-gradient(135deg, rgba(8,42,28,.82), rgba(12,60,40,.62)); border: 1px solid rgba(255,255,255,.28);
+           box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 18px 40px -18px rgba(4,30,19,.75); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+           transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .store:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 28px 50px -18px rgba(4,30,19,.85); }
+  .store svg { flex: none; width: 36px; height: 36px; }
+  .store span { white-space: nowrap; font-weight: 700; font-size: 1.32rem; line-height: 1.35; }
+  .store small { display: block; font-weight: 400; font-size: .86rem; opacity: .85; }
+  .mine .store { color: #0f3b28; background: linear-gradient(135deg, #ffffff, #e6f7ec 55%, #c4ead2); border-color: #fff; box-shadow: inset 0 1px 0 #fff, 0 20px 50px -16px rgba(150,236,188,.6); }
+  .free { margin-top: 20px; color: #e6f3ea; }
+  .help { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 420px; margin: 14px auto 0; padding: 10px 18px; border-radius: 18px; text-align: start; font-size: .95rem; line-height: 1.7; color: #f3faf4;
+          background: rgba(8,46,30,.42); border: 1px solid rgba(255,255,255,.2); }
+  .help span { text-wrap: balance; }
+  .help svg { flex: none; width: 24px; height: 24px; color: var(--gold); }
 
-  .phone { display: block; width: min(66vw, 270px); height: auto; border-radius: 26px; border: 6px solid #0f3522; }
+  /* a dua, under the first screen */
+  .dua { padding-block: 30px 34px; text-align: center; }
+  .dua::before { content: ""; position: absolute; inset: 0 0 -20px; background: radial-gradient(closest-side, rgba(255,255,255,.85), transparent); }
+  .dua > * { position: relative; }
+  .orn { width: 240px; height: 24px; margin: 0 auto; }
+  .dua p { font-family: "Amiri Quran", "Readex Pro", serif; text-wrap: balance; }
+  .one { font-size: clamp(2.1rem, 9vw, 4.3rem); line-height: 2; padding: .1em .2em .45em; margin-bottom: -.35em; color: transparent; background: linear-gradient(100deg, #0f4a31, #2b9163 48%, #17805f 72%, #0f4a31); -webkit-background-clip: text; background-clip: text; }
+  .two { font-size: clamp(1.35rem, 5.6vw, 2.3rem); line-height: 2.1; color: #2c5a42; }
 
-  .pc, .end { max-width: 680px; margin: 0 auto; padding: 52px 20px 0; }
-  h2 { font-size: 1.4rem; font-weight: 700; line-height: 1.5; }
-  .pc > p { margin-top: 10px; }
-  .get { display: inline-block; margin-top: 20px; padding: 12px 26px; border-radius: 99px; background: var(--green); color: var(--page);
-         font-weight: 600; text-decoration: none; }
-  .get:hover { background: #164b30; }
-  .size { display: block; margin-top: 8px; font-size: .9rem; color: var(--soft); }
-  .steps { margin-top: 30px; padding-inline-start: 1.5em; }
-  .steps li { padding-inline-start: 6px; }
-  .steps li + li { margin-top: 18px; }
-  .steps li::marker { font-weight: 700; }
+  .stage { position: relative; margin: 48px auto 0; width: 280px; padding-bottom: 104px; }
+  .stage .phone { position: relative; z-index: 2; width: 280px; }
+  .stage .side { display: none; }
+  .chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 99px; font-weight: 600; font-size: .95rem; color: var(--ink);
+          background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.76)); border: 1px solid #fff; box-shadow: 0 18px 36px -14px rgba(8,50,32,.5); white-space: nowrap; }
+  .chip i { width: 13px; height: 13px; border-radius: 50%; }
+  .k1 { top: -26px; right: 66px; } .k2, .k3 { display: none; }
+  .wave { display: flex; align-items: center; gap: 3px; height: 20px; }
+  .wave b { width: 3px; height: 100%; border-radius: 3px; background: linear-gradient(var(--gold), #d9962a); transform: scaleY(.35); }
+
+  /* the logo's gold bookmark runs down between the facing pages; its end stays at the line being read */
+  .pages { position: relative; overflow: clip; background: linear-gradient(180deg, var(--dawn) 0%, #e8f6ec 14%, #d8f1e1 38%, #cfeee4 58%, #e4f5ea 80%, var(--dawn) 100%); }
+  .book { view-timeline: --book block; isolation: isolate; }
+  .ribbon { position: absolute; top: 0; height: 100%; inset-inline-start: 0; width: 12px; }
+  .ribbon b { position: absolute; inset: 0 -30px -30px; -webkit-mask: linear-gradient(transparent, rgba(0,0,0,.35) 90px, #000 240px); mask: linear-gradient(transparent, rgba(0,0,0,.35) 90px, #000 240px); }
+  .ribbon i { position: absolute; inset: 0 30px 30px; }
+  .ribbon b { z-index: 3; filter: drop-shadow(8px 10px 9px rgba(20,70,44,.42)) drop-shadow(1px 1px 1px rgba(92,62,6,.35)); }
+  .ribbon i { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%);
+                    background: linear-gradient(180deg, transparent 42%, rgba(255,255,255,.85) 50%, transparent 58%) 0 0/100% 420px, linear-gradient(90deg, #d2932a, #ffe08c 38%, #f6cd62 62%, #cf9024); }
+  .ribbon::after { content: ""; position: absolute; z-index: -1; bottom: -130px; left: 50%; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%;
+                   background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,250,228,.5) 45%, transparent); }
+  .spread { display: grid; gap: 22px; padding-block: 28px; padding-inline-start: 18px; }
+  .spread h2, .more h2 { font-size: clamp(1.75rem, 7vw, 2.8rem); line-height: 1.4; }
+  .spread p { margin-top: 12px; max-width: 30em; color: var(--soft); font-size: 1.1rem; text-wrap: pretty; }
+  .show { position: relative; display: grid; place-items: center; padding: 26px 0; border-radius: 36px; isolation: isolate; overflow: hidden;
+          background: radial-gradient(90% 70% at 15% 10%, var(--p), transparent), radial-gradient(90% 80% at 95% 95%, var(--q), transparent), var(--r); }
+  .show::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M48 14l10 10h14v14l10 10-10 10v14H58L48 82 38 72H24V58L14 48l10-10V24h14zM48 0v14M48 82v14M0 48h14M82 48h14'/%3E%3C/svg%3E") 50% 50%/110px; opacity: .3; -webkit-mask: radial-gradient(70% 60% at 50% 50%, #000, transparent); mask: radial-gradient(70% 60% at 50% 50%, #000, transparent); }
+  .show .phone { width: min(250px, 72%); }
+  .fresh { --p: #d3f5df; --q: #4fb184; --r: #93d6b0; } .leaf { --p: #9fe3b6; --q: #1d7a59; --r: #56b487; } .teal { --p: #b4f0e4; --q: #3a9f8e; --r: #7accba; }
+  .marks { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin-top: 24px; }
+  .marks li { display: flex; align-items: center; gap: 9px; padding: 7px 16px; border-radius: 99px; background: rgba(255,255,255,.75); border: 1px solid #fff; font-weight: 600; font-size: .95rem; box-shadow: 0 8px 20px -12px rgba(8,50,32,.4); }
+  .marks i { width: 13px; height: 13px; border-radius: 50%; }
+
+  .more { padding-block: 26px 44px; }
+  .tiles { display: grid; gap: 12px; margin-top: 20px; }
+  .tile { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; padding: 18px 20px; border-radius: 26px; background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(255,255,255,.55)); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 24px 50px -30px rgba(8,60,38,.45); }
+  .tile svg { width: 52px; height: 52px; padding: 13px; border-radius: 17px; color: var(--cream); background: linear-gradient(135deg, var(--leaf), var(--deep)); box-shadow: 0 12px 22px -10px rgba(16,80,52,.7); }
+  .tile svg { grid-row: 1 / 3; }
+  .tile h3 { align-self: end; font-size: 1.15rem; font-weight: 700; line-height: 1.6; }
+  .tile p { align-self: start; color: var(--soft); font-size: 1rem; line-height: 1.7; }
+
+  .get { position: relative; overflow: hidden; color: var(--cream); text-align: center; background: linear-gradient(180deg, var(--dawn) 0%, #b4e0c4 9%, var(--leaf) 24%, var(--field) 48%, var(--deep) 72%, var(--night) 100%); }
+  .get .glow { width: 900px; height: 900px; top: 60px; left: 50%; margin-left: -450px; background: radial-gradient(closest-side, rgba(120,215,150,.4), transparent); mix-blend-mode: screen; }
+  .get .wrap { padding-block: 110px 32px; }
+  .get h2 { font-size: clamp(2rem, 8.6vw, 3.4rem); line-height: 1.4; text-shadow: 0 4px 40px rgba(5,35,22,.4); }
+  .quiet { max-width: 34em; margin: 12px auto 0; font-size: 1.12rem; color: #eaf5ec; text-wrap: balance; }
+
+  details { max-width: 720px; margin: 26px auto 0; text-align: start; color: var(--ink); border-radius: 24px; background: linear-gradient(145deg, #fffdf6, #f1f8ea); box-shadow: 0 30px 60px -30px rgba(3,25,16,.8); overflow: hidden; }
+  summary { display: flex; align-items: center; gap: 14px; padding: 18px 24px; cursor: pointer; list-style: none; font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 22px; height: 22px; }
+  summary::after { content: ""; width: 10px; height: 10px; margin-inline-start: auto; margin-inline-end: 6px; border: solid var(--field); border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); transition: transform .25s; }
+  details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .inside { padding: 4px 24px 28px; }
+  .inside ol { padding-inline-start: 1.4em; }
+  .inside li + li { margin-top: 14px; }
+  .inside li::marker { font-weight: 700; }
+  .inside > p { margin-top: 16px; }
+  .inside strong { font-weight: 600; }
+  .inside .phoneNote { padding: 10px 16px; margin: 0 0 14px; background: #dff3e6; border-radius: 14px; }
   bdi { font-weight: 600; white-space: nowrap; }
-
   /* the warning as Windows draws it, small: what to press is ringed in gold */
-  .warn { direction: ltr; text-align: left; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-  .warn div { background: #0b63b5; color: #fff; padding: 14px 14px 12px; font: 400 12px/1.5 "Segoe UI", system-ui, sans-serif; min-height: 142px;
-              display: flex; flex-direction: column; align-items: flex-start; }
+  .warn { direction: ltr; text-align: left; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .warn div { background: #0b63b5; color: #fff; padding: 14px; font: 400 12px/1.5 "Segoe UI", system-ui, sans-serif; min-height: 136px; display: flex; flex-direction: column; align-items: flex-start; }
   .warn b { font-weight: 400; font-size: 15px; line-height: 1.35; margin-bottom: 8px; }
-  .warn u, .warn i { font-style: normal; }
-  .warn i { margin-top: auto; align-self: flex-end; padding: 3px 12px; border: 1px solid #fff; }
+  .warn i { margin-top: auto; align-self: flex-end; padding: 3px 12px; border: 1px solid #fff; font-style: normal; }
   .warn .press { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-  .notes { margin-top: 30px; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
-  .notes li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  .notes strong { display: block; font-weight: 600; }
-  .end { padding-bottom: 48px; }
-  .end p + p { margin-top: 12px; }
-  .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 30px; font-size: .92rem; }
-  .links a { color: inherit; }
+  footer { margin-top: 36px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.16); color: #cfe5d8; }
+  footer p + p { margin-top: 6px; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 22px; }
+  .links a { text-underline-offset: 6px; text-decoration-color: rgba(255,255,255,.4); }
   [hidden] { display: none !important; }
 
-  @media (min-width: 860px) {
-    .top-in { grid-template-columns: 1fr auto; align-items: center; justify-items: start; gap: 72px; padding: 60px 32px; min-height: 88vh; }
-    .phone { width: auto; height: min(74vh, 660px); }
-    .what { font-size: 1.22rem; }
+  @media (max-width: 460px) { .warn { grid-template-columns: 1fr; } .warn div { min-height: 112px; } }
+  @media (min-width: 620px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) {
+    .hero { text-align: start; background: linear-gradient(180deg, var(--night) 0%, var(--deep) 34%, var(--field) 64%, var(--leaf) 84%, #a5dcb8 94%, var(--dawn) 100%); }
+    .hero .a { inset: 0 auto auto 0; margin: 0; width: 720px; height: 680px; }
+    .first { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; max-width: 1240px; min-height: min(100vh, 860px); padding: 104px 32px 92px !important; }
+    .bar { padding: 11px 26px; gap: 34px; } .brand img { width: 190px; } .to { display: flex; gap: 4px; }
+    h1 { margin-top: 0; font-size: clamp(2.5rem, 4.1vw, 3.5rem); line-height: 1.35; }
+    .lead { margin-inline: 0; font-size: 1.14rem; line-height: 1.8; }
+    .words .stores { grid-template-columns: 1fr 1fr; max-width: 560px; margin: 24px 0 0; gap: 14px; }
+    .words .stores li:first-child { grid-column: 1 / -1; }
+    .words .store { min-height: 84px; } .words .stores li:first-child .store { min-height: 92px; }
+    .words .stores li:first-child .store span { font-size: 1.5rem; }
+    .get .stores { grid-template-columns: repeat(3, 1fr); max-width: 900px; gap: 18px; } .get .store { min-height: 88px; justify-content: center; }
+    .store svg { width: 42px; height: 42px; }
+    .free { margin-top: 14px; }
+    .help { margin: 12px 0 0; max-width: 560px; }
+    .dua { padding-block: 18px 26px; }
+    .stage { display: flex; gap: 22px; align-items: flex-start; width: auto; margin: 0; padding: 0; }
+    .stage .phone { width: min(262px, 21vw); margin-top: 64px; }
+    .stage .side { display: block; position: relative; margin-top: 0; }
+    .k1 { top: 4px; right: 46px; } 
+    .ribbon { inset-inline-start: 50%; width: 22px; margin-inline-start: -11px; }
+    .spread { grid-template-columns: 1fr 1fr; gap: 120px; align-items: center; padding: 14px 0; }
+    .spread:nth-of-type(even) .say { order: 2; }
+    .book { padding-top: 18px; padding-bottom: 26px; } .show { padding: 28px 0; } .show .phone { width: 226px; }
+    .more { padding: 24px 0 44px; } .more h2 { text-align: center; }
+    .tiles { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+    .tile { padding: 22px; background: linear-gradient(145deg, #fff, #f4faee); }
   }
-  @media (max-width: 420px) {
-    .warn { grid-template-columns: 1fr; }
-    .warn div { min-height: 120px; }
-    .devices a { padding-inline: 16px; }
-    .devices .mine a { padding-inline-start: 46px; }
-    .devices .go { min-width: 80px; }
+  @media (min-width: 900px) and (max-width: 1199px) { .words .store { padding-inline: 18px; gap: 12px; } .words .store span { font-size: 1.12rem; } .words .store svg { width: 32px; height: 32px; } .first { gap: 34px !important; } }
+  @media (min-width: 1200px) { .k2, .k3 { display: flex; } .k2 { bottom: 0; left: 122px; } .k3 { bottom: -52px; left: 8px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .a { animation: breathe 9s ease-in-out infinite alternate; } .hero .b { animation: drift 16s ease-in-out infinite alternate; } .hero .c { animation: drift 21s ease-in-out infinite alternate-reverse; }
+    .chip { animation: bob 5.5s ease-in-out infinite alternate; } .k2 { animation-delay: -2s; } .k3 { animation-delay: -3.6s; }
+    .ribbon i { animation: sheen 5s linear infinite; }
+    @keyframes sheen { to { background-position: 0 420px, 0 0; } }
+    .wave b { animation: hear 1.1s ease-in-out infinite alternate; } .wave b:nth-child(2) { animation-delay: -.7s; } .wave b:nth-child(3) { animation-delay: -.3s; } .wave b:nth-child(4) { animation-delay: -.9s; } .wave b:nth-child(5) { animation-delay: -.5s; }
+    @keyframes breathe { from { transform: scale(.88); opacity: .75; } to { transform: scale(1.08); } }
+    @keyframes drift { to { transform: translate(70px, 60px); } }
+    @keyframes bob { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+    @keyframes hear { to { transform: scaleY(1); } }
+    @supports (animation-timeline: view()) {
+      .ribbon { animation: read linear both; animation-timeline: --book; animation-range: contain 0% exit 50%; }
+      @keyframes read { from { height: 50vh; } }
+      .show .phone, .tile { animation: rise ease-out both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+      @keyframes rise { from { transform: translateY(70px); opacity: .2; } }
+    }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .store, .load, .to a, summary::after { transition: none; } }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="top-in">
+<nav class="bar" aria-label="أقسام الصفحة">
+  <a class="brand" href="#top"><img src="logo.png" width="720" height="142" alt="سنقرئك، أول الصفحة"></a>
+  <div class="to">
+    <a href="#features">المميزات</a>
+    <a href="#get">الخصوصية</a>
+    <a href="#pc">التثبيت على ويندوز</a>
+    <a href="mailto:sanuqriuka.app@gmail.com">راسلنا</a>
+  </div>
+  <a class="load" href="#stores2">نزّل التطبيق</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="glow b" aria-hidden="true"></div><div class="glow c" aria-hidden="true"></div><div class="glow a" aria-hidden="true"></div>
+  <div class="wrap first">
     <div class="words">
-      <h1><img class="logo" src="logo.png" width="720" height="142" alt="سنقرئك"></h1>
-      <p class="what">تطبيق لتلاوة القرآن وختمه وحفظه ومراجعته، يسمع تلاوتك بالذكاء الاصطناعي وينبّهك على الخطأ.</p>
-      <ul class="devices" id="devices">
-        <li data-for="android"><a href="https://play.google.com/store/apps/details?id=com.sanuqriuka.android">
-          <span class="name">أندرويد<span class="from">من Google Play</span></span><span class="go">نزّل</span></a></li>
-        <li data-for="ios"><a href="https://apps.apple.com/app/id6852560276">
-          <span class="name">آيفون وآيباد<span class="from">من App Store</span></span><span class="go">نزّل</span></a></li>
-        <li data-for="windows"><a href="#pc" id="pcRow">
-          <span class="name">كمبيوتر ويندوز<span class="from">ويندوز 10 و11</span></span><span class="go">نزّل</span></a></li>
-      </ul>
-      <p class="free">مجاني، ويعمل دون إنترنت بعد تحميل الملفات.</p>
+    <h1>يسمع تلاوتك، وينبّهك على الخطأ</h1>
+    <p class="lead">تطبيق لتلاوة القرآن وختمه وحفظه ومراجعته. اقرأ بصوتك من صفحات مصحف المدينة، ويتابعك بالذكاء الاصطناعي كلمة كلمة.</p>
+    <ul class="stores" id="stores">
+      <li data-for="android"><a class="store" href="https://play.google.com/store/apps/details?id=com.sanuqriuka.android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4aa8ff" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#3ddc84" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#ff5a5a" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/><path fill="#ffc933" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/></svg><span><small>لأندرويد من</small>Google Play</span></a></li>
+      <li data-for="ios"><a class="store" href="https://apps.apple.com/app/id6852560276"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>لآيفون وآيباد من</small>App Store</span></a></li>
+      <li data-for="windows"><a class="store" href="https://github.com/MashhorSoftware/quran-hifz-models/releases/tag/app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#35b4f5" d="M0 3.4 9.8 2.1v9.4H0zM11 1.9 24 0v11.5H11zM0 12.6h9.8V22L0 20.6zM11 12.6h13V24l-13-1.8z"/></svg><span><small>للكمبيوتر</small>ويندوز 10 و11</span></a></li>
+    </ul>
+    <p class="free">مجاني، ويعمل دون إنترنت بعد تحميل الملفات.</p>
+    <p class="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/></svg><span>سنقرئك مُعين لك على الحفظ والمراجعة. التصحيح الآلي قد يخطئ، ولا يغني عن معلّم متقن.</span></p>
     </div>
-    <img class="phone" src="reciting.webp" width="640" height="1279" alt="صفحة من المصحف في التطبيق: تظهر الكلمات كلما قرأتها، والكلمة الخاطئة بالأحمر">
+    <div class="stage">
+      <img class="phone" src="reciting.webp" width="640" height="1279" alt="صفحة من المصحف في التطبيق: تظهر الكلمات كلما قرأتها، والكلمة الخاطئة بالأحمر">
+      <img class="phone side" src="listen.webp" width="640" height="1279" alt="القارئ يقرأ آية ملوّنة من الصفحة، وأزراره تحتها">
+      <div class="chip k1" aria-hidden="true"><span class="wave"><b></b><b></b><b></b><b></b><b></b></span>يستمع إليك</div>
+      <div class="chip k2" aria-hidden="true"><i style="background:#c62828"></i>كلمة خاطئة</div>
+      <div class="chip k3" aria-hidden="true"><i style="background:#d500f9"></i>غنة قصيرة</div>
+    </div>
   </div>
 </header>
 
 <main>
-<section class="pc" id="pc">
-  <h2>تثبيت نسخة الكمبيوتر</h2>
-  <p id="fromPhone" hidden>أنت الآن على جوال. افتح هذه الصفحة من الكمبيوتر لتنزّل الملف عليه.</p>
-  <a class="get" id="pcGet" href="https://github.com/MashhorSoftware/quran-hifz-models/releases/tag/app">نزّل نسخة الكمبيوتر</a>
-  <span class="size" id="pcSize">ويندوز 10 و11، ويحتاج إلى ميكروفون.</span>
+<div class="pages">
+  <section class="dua wrap">
+    <svg class="orn" viewBox="0 0 240 24" aria-hidden="true"><path d="M0 12h96M144 12h96" stroke="url(#g)" stroke-width="1.500"/><path fill="#d9a233" d="M120 2l3 7 7-3-3 6 3 6-7-3-3 7-3-7-7 3 3-6-3-6 7 3z"/><circle cx="104" cy="12" r="2" fill="#d9a233"/><circle cx="136" cy="12" r="2" fill="#d9a233"/><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="240" y1="0" y2="0"><stop stop-color="#d9a233" stop-opacity="0"/><stop offset=".4" stop-color="#d9a233"/><stop offset=".6" stop-color="#d9a233"/><stop offset="1" stop-color="#d9a233" stop-opacity="0"/></linearGradient></defs></svg>
+    <p class="one">اللَّهُمَّ اجْعَلِ الْقُرْآنَ رَبِيعَ قُلُوبِنَا</p>
+    <p class="two">وَانْفَعْنَا بِهِ، وَانْفَعْ بِهِ الْإِسْلَامَ وَالْمُسْلِمِينَ</p>
+  </section>
+  <div class="book wrap" id="features">
+    <div class="ribbon" aria-hidden="true"><b><i></i></b></div>
+    <section class="spread">
+      <div class="say">
+        <h2>كل خطأ بلونه</h2>
+        <p>تحمرّ الكلمة الخاطئة في الحال، ويُعرض لك ما سُمع مكانها. وينبّهك على المدود والغنة والقلقلة، ثم تجد أخطاءك كلها في تقرير بعد التلاوة.</p>
+        <ul class="marks"><li><i style="background:#c62828"></i>أخطاء الكلمات</li><li><i style="background:#f9a825"></i>المدود</li><li><i style="background:#ef6c00"></i>الحركات</li><li><i style="background:#d500f9"></i>الغنة</li><li><i style="background:#1e88e5"></i>القلقلة</li></ul>
+      </div>
+      <div class="show fresh"><img class="phone" src="marks.webp" width="640" height="1279" loading="lazy" alt="صفحة من سورة الملك بعد قراءتها، وعلى كل خطأ لونه"></div>
+    </section>
+    <section class="spread">
+      <div class="say">
+        <h2>احفظ وراجع كل يوم</h2>
+        <p>تختفي كلمات الصفحة، وتظهر كلمة كلمة كلما قرأتها صحيحة، فتعرف ما تحفظه حقًا. وسجّل ما حفظته، فيقسم لك مراجعته على الأيام.</p>
+      </div>
+      <div class="show leaf"><img class="phone" src="hifz.webp" width="640" height="1279" loading="lazy" alt="صفحة الحفظ: ورد اليوم وما حفظته من الأجزاء"></div>
+    </section>
+    <section class="spread" id="listen">
+      <div class="say">
+        <h2>المس الآية واسمعها</h2>
+        <p>يقرأ لك القارئ من الآية التي لمستها ويكمل الصفحات بعدها، وتتبع قراءته كلمة كلمة. وتشارك الآية مع من تحب بحركاتها.</p>
+      </div>
+      <div class="show teal"><img class="phone" src="listen.webp" width="640" height="1279" loading="lazy" alt="القارئ يقرأ آية ملوّنة من الصفحة، وأزراره تحتها"></div>
+    </section>
+  </div>
+  <div class="wrap">
+    <section class="more">
+      <h2>وفيه أيضًا</h2>
+      <div class="tiles">
+        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4C7 18 10 18.500 12 20c2-1.500 5-2 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><h3>الختمة</h3><p>ورد يومي تختاره: أسطر أو صفحات أو أجزاء، مع تذكير في وقتك.</p></div>
+        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.500" height="6.500" rx="2"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="2"/></svg><h3>استمع وردِّد</h3><p>يقرأ القارئ مقطعًا ثم تردده، فإن أخطأت أعاده لك.</p></div>
+        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><h3>مواضع الضعف</h3><p>الآيات التي أخطأت فيها تبقى أمامك حتى تقرأها صحيحة مرتين.</p></div>
+        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.600 0 2.800-1 3.800-2.400M14 9.200C15 7.900 16 7 17.500 7H21M18.500 4.500 21 7l-2.500 2.500M18.500 14.500 21 17l-2.500 2.500"/></svg><h3>اختبر حفظك</h3><p>آية من موضع عشوائي مما حفظت، وتكمل أنت بعدها.</p></div>
+        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4.500V8h3.500M12 8v4.300l3 1.900"/></svg><h3>سجلّ تلاواتك</h3><p>كل تلاوة بتسجيلها وأخطائها، ترجع إليها متى شئت.</p></div>
+        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.500" r="3.200"/><path d="M3 19.500c.4-3.600 2.800-5.500 6-5.500s5.600 1.900 6 5.500M15.500 5.700a3 3 0 0 1 0 5.600M17.500 14.300c2 .7 3.200 2.400 3.500 5.200"/></svg><h3>للأسرة كلها</h3><p>ملف لكل فرد، له حفظه وخطته وسجلّه.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
 
-  <ol class="steps">
-    <li>نزّل الملف وافتحه. إن قال المتصفح إن الملف غير شائع، فاختر الاحتفاظ به (<bdi>Keep</bdi>).</li>
-    <li>قد تظهر رسالة زرقاء من ويندوز. اضغط <bdi>More info</bdi> أي «معلومات أكثر»، ثم <bdi>Run anyway</bdi> أي «شغّله على أي حال».
-      <div class="warn" aria-hidden="true">
-        <div><b>Windows protected your PC</b><u class="press">More info</u><i>Don't run</i></div>
-        <div><b>Windows protected your PC</b><span>Publisher: Unknown publisher</span><i class="press">Run anyway</i></div>
-      </div></li>
-    <li>عند أول فتح ينزّل التطبيق صفحات المصحف ونماذج الاستماع، نحو 550 ميجا، مرة واحدة.</li>
-  </ol>
-
-  <ul class="notes">
-    <li><strong>لماذا تظهر الرسالة الزرقاء؟</strong> لأن البرنامج غير موقّع رقميًا بعد، فلا يعرف ويندوز ناشره. لا تنزّله إلا من هذه الصفحة.</li>
-    <li><strong>لم تجد زر التشغيل؟</strong> بعض أجهزة ويندوز 11 تمنع البرامج غير الموقّعة تمامًا («التحكم الذكي في التطبيقات»). على هذه الأجهزة استخدم نسخة الجوال.</li>
-  </ul>
+<section class="get" id="get">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>صوتك يبقى على جهازك</h2>
+    <p class="quiet">الاستماع إلى تلاوتك والحكم عليها يجريان على جهازك نفسه، ولا يُرسل شيء منك إلا ما تختار إرساله. بلا إعلانات، وبلا حساب.</p>
+    <ul class="stores" id="stores2">
+      <li data-for="android"><a class="store" href="https://play.google.com/store/apps/details?id=com.sanuqriuka.android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4aa8ff" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#3ddc84" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#ff5a5a" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/><path fill="#ffc933" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/></svg><span><small>لأندرويد من</small>Google Play</span></a></li>
+      <li data-for="ios"><a class="store" href="https://apps.apple.com/app/id6852560276"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>لآيفون وآيباد من</small>App Store</span></a></li>
+      <li data-for="windows"><a class="store" href="https://github.com/MashhorSoftware/quran-hifz-models/releases/tag/app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#35b4f5" d="M0 3.4 9.8 2.1v9.4H0zM11 1.9 24 0v11.5H11zM0 12.6h9.8V22L0 20.6zM11 12.6h13V24l-13-1.8z"/></svg><span><small>للكمبيوتر</small>ويندوز 10 و11</span></a></li>
+    </ul>
+    <details id="pc">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#35b4f5" d="M0 3.4 9.8 2.1v9.4H0zM11 1.9 24 0v11.5H11zM0 12.6h9.8V22L0 20.6zM11 12.6h13V24l-13-1.8z"/></svg><span>خطوات التثبيت على ويندوز</span></summary>
+      <div class="inside">
+          <p class="phoneNote" id="fromPhone" hidden>أنت الآن على جوال. افتح هذه الصفحة من الكمبيوتر لتنزّل الملف عليه.</p>
+          <ol>
+            <li>نزّل الملف وافتحه. إن قال المتصفح إن الملف غير شائع، فاختر الاحتفاظ به (<bdi>Keep</bdi>).</li>
+            <li>قد تظهر رسالة زرقاء من ويندوز. اضغط <bdi>More info</bdi> أي «معلومات أكثر»، ثم <bdi>Run anyway</bdi> أي «شغّله على أي حال».
+              <div class="warn" aria-hidden="true">
+                <div><b>Windows protected your PC</b><u class="press">More info</u><i>Don't run</i></div>
+                <div><b>Windows protected your PC</b><span>Publisher: Unknown publisher</span><i class="press">Run anyway</i></div>
+              </div></li>
+            <li>عند أول فتح ينزّل التطبيق صفحات المصحف ونماذج الاستماع، نحو 550 ميجا، مرة واحدة. ويحتاج إلى ميكروفون.</li>
+          </ol>
+          <p><strong>لماذا تظهر الرسالة الزرقاء؟</strong> لأن البرنامج غير موقّع رقميًا بعد، فلا يعرف ويندوز ناشره. لا تنزّله إلا من هذه الصفحة.</p>
+          <p><strong>لم تجد زر التشغيل؟</strong> بعض أجهزة ويندوز 11 تمنع البرامج غير الموقّعة تمامًا («التحكم الذكي في التطبيقات»). على هذه الأجهزة استخدم نسخة الجوال.</p>
+      </div>
+    </details>
+    <footer>
+      <p>اختياري: يمكنك أن تساهم بصوتك في تطوير التطبيق، من الإعدادات.</p>
+      <p>نفعنا الله به وإياكم والمسلمين، وجزاكم الله خيرًا.</p>
+      <nav class="links">
+        <a href="https://mashhorsoftware.github.io/sanuqriuka/privacy/">سياسة الخصوصية</a>
+        <a href="https://mashhorsoftware.github.io/sanuqriuka/delete/">حذف بياناتك</a>
+        <a href="mailto:sanuqriuka.app@gmail.com">راسلنا</a>
+      </nav>
+    </footer>
+  </div>
 </section>
-
-<footer class="end">
-  <p>اختياري: يمكنك أن تساهم بصوتك في تطوير التطبيق، من الإعدادات.</p>
-  <p>نفعنا الله به وإياكم والمسلمين، وجزاكم الله خيرًا.</p>
-  <nav class="links">
-    <a href="https://mashhorsoftware.github.io/quran-hifz-models/privacy/">سياسة الخصوصية</a>
-    <a href="https://mashhorsoftware.github.io/quran-hifz-models/delete/">حذف بياناتك</a>
-    <a href="mailto:sanuqriuka.app@gmail.com">راسلنا</a>
-  </nav>
-</footer>
 </main>
 
 <script>
 (function () {
-  // the visitor's own device first, with the ribbon; none known: the three as they are
-  var ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
-  var me = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/.test(ua) || touchMac ? 'ios' : /Windows NT/.test(ua) ? 'windows' : '';
-  var list = document.getElementById('devices'), mine = me && list.querySelector('[data-for="' + me + '"]');
-  if (mine) {
-    mine.classList.add('mine');
-    list.insertBefore(mine, list.firstChild);
-    mine.querySelector('.name').firstChild.nodeValue += ' (جهازك)';
-  }
-  if (me === 'android' || me === 'ios') {
-    document.getElementById('fromPhone').hidden = false;
-    document.querySelector('#pcRow .go').textContent = 'التفاصيل';
-  }
+  var IOS_LISTENS = false; // true once the iPhone's 1.0.11 is out: a verse touched and heard
+  var $ = function (id) { return document.getElementById(id); }, all = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  // the visitor's own device: its button first, in the light colour; none known: the three as they are
+  var me = window.device;
+  var phone = me === 'android' || me === 'ios', pc = $('pc'), win = all('[data-for="windows"] .store');
+  all('[data-for="' + (me || '-') + '"]').forEach(function (li) { li.classList.add('mine'); li.parentNode.insertBefore(li, li.parentNode.firstChild); });
+  if (me === 'ios' && !IOS_LISTENS) $('listen').hidden = true;
+  $('fromPhone').hidden = !phone;
+  win.forEach(function (a) {
+    if (phone) a.href = '#pc'; // no use for the file on a phone: the steps
+    a.addEventListener('click', function () { // the file, and what to do with it
+      pc.open = true;
+      setTimeout(function () { pc.scrollIntoView({ block: 'center' }); }, 250);
+    });
+  });
+  all('a[href="#pc"]').forEach(function (a) { a.addEventListener('click', function () { pc.open = true; }); });
+  if (location.hash === '#pc') pc.open = true;
 
-  // the newest PC version, whatever its number; not reached: the button keeps the page of all the files
-  var get = document.getElementById('pcGet'), row = document.getElementById('pcRow');
-  fetch('https://api.github.com/repos/MashhorSoftware/quran-hifz-models/releases/tags/app').then(function (r) { return r.json(); }).then(function (rel) {
-    var x = (rel.assets || []).map(function (a) { return { a: a, v: /^sanuqriuka-setup-([\d.]+)\.exe$/.exec(a.name) }; })
-      .filter(function (y) { return y.v; }).sort(function (p, q) { return q.a.id - p.a.id; })[0];
-    if (!x) return;
-    get.href = x.a.browser_download_url;
-    document.getElementById('pcSize').textContent =
-      'النسخة ' + x.v[1] + '، ' + Math.round(x.a.size / 1e6) + ' ميجا. ويندوز 10 و11، ويحتاج إلى ميكروفون.';
-    if (me === 'windows') { // the file at once, and down to its steps
-      row.href = get.href;
-      row.addEventListener('click', function () { setTimeout(function () { document.getElementById('pc').scrollIntoView(); }, 300); });
-    }
+  // the newest PC version, whatever its number; not reached: the page of the files, as written above
+  if (!phone) fetch('https://api.github.com/repos/MashhorSoftware/quran-hifz-models/releases/tags/app').then(function (r) { return r.json(); }).then(function (rel) {
+    var x = (rel.assets || []).filter(function (a) { return /^sanuqriuka-setup-[\d.]+\.exe$/.test(a.name); }).sort(function (p, q) { return q.id - p.id; })[0];
+    if (x) win.forEach(function (a) { a.href = x.browser_download_url; });
   }).catch(function () {});
 })();
 </script>
