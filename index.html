@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <script>
   // One link for every device: Android to Google Play, iPhone and iPad to the App Store, a computer to this page.
-  // "?page" shows it on a phone too. The page stays hidden while the store opens, and is there on coming back.
+  // "?page" shows it on a phone too; "?apk" as well, the APK first: for a phone without Google Play. Huawei's browser
+  // tells of one by itself (HMSCore named, GMSCore not). The page stays hidden while the store opens, and is there on coming back.
   (function () {
     var ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1, root = document.documentElement;
     var me = window.device = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/.test(ua) || touchMac ? 'ios' : /Windows NT/.test(ua) ? 'windows' : '';
+    if (/[?&]apk\b/.test(location.search) || me === 'android' && /HMSCore|HuaweiBrowser/i.test(ua) && !/GMSCore/i.test(ua)) me = window.device = 'apk';
     var store = { android: 'https://play.google.com/store/apps/details?id=com.sanuqriuka.android', ios: 'https://apps.apple.com/app/id6852560276' }[me];
     if (!store || /bot|crawl|spider|preview/i.test(ua) || /[?&]page\b/.test(location.search)) return;
     root.className = 'leaving';
@@ -72,7 +74,7 @@
   h1 { margin-top: 0; font-size: clamp(2.15rem, 9.6vw, 4rem); line-height: 1.4; text-shadow: 0 4px 40px rgba(5,35,22,.35); }
   .lead { margin: 12px auto 0; max-width: 35em; font-size: clamp(1.05rem, 4.4vw, 1.25rem); color: #e6f3ea; text-wrap: balance; }
 
-  /* the three stores, large, first thing on the page; the visitor's own is the light one */
+  /* the four ways, large, first thing on the page; the visitor's own is the light one */
   .stores { list-style: none; padding: 0; display: grid; gap: 14px; margin: 32px auto 0; max-width: 420px; }
   .store { display: flex; align-items: center; gap: 18px; min-height: 78px; padding: 12px 26px; border-radius: 22px; text-align: start; text-decoration: none; color: #fff;
            background: linear-gradient(135deg, rgba(8,42,28,.82), rgba(12,60,40,.62)); border: 1px solid rgba(255,255,255,.28);
@@ -152,7 +154,7 @@
   summary::after { content: ""; width: 10px; height: 10px; margin-inline-start: auto; margin-inline-end: 6px; border: solid var(--field); border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); transition: transform .25s; }
   details[open] summary::after { transform: translateY(2px) rotate(225deg); }
   .inside { padding: 4px 24px 28px; }
-  .inside ol { padding-inline-start: 1.4em; }
+  .inside ol { padding-inline-start: 1.4em; } .inside p + ol { margin-top: 14px; }
   .inside li + li { margin-top: 14px; }
   .inside li::marker { font-weight: 700; }
   .inside > p { margin-top: 16px; }
@@ -182,10 +184,8 @@
     h1 { margin-top: 0; font-size: clamp(2.5rem, 4.1vw, 3.5rem); line-height: 1.35; }
     .lead { margin-inline: 0; font-size: 1.14rem; line-height: 1.8; }
     .words .stores { grid-template-columns: 1fr 1fr; max-width: 560px; margin: 24px 0 0; gap: 14px; }
-    .words .stores li:first-child { grid-column: 1 / -1; }
-    .words .store { min-height: 84px; } .words .stores li:first-child .store { min-height: 92px; }
-    .words .stores li:first-child .store span { font-size: 1.5rem; }
-    .get .stores { grid-template-columns: repeat(3, 1fr); max-width: 900px; gap: 18px; } .get .store { min-height: 88px; justify-content: center; }
+    .words .store { min-height: 84px; }
+    .get .stores { grid-template-columns: repeat(4, 1fr); max-width: 1120px; gap: 16px; } .get .store { padding-inline: 18px; gap: 14px; } .get .store span { font-size: 1.2rem; } .get .store { min-height: 88px; justify-content: center; }
     .store svg { width: 42px; height: 42px; }
     .free { margin-top: 14px; }
     .help { margin: 12px 0 0; max-width: 560px; }
@@ -247,6 +247,7 @@
     <ul class="stores" id="stores">
       <li data-for="android"><a class="store" href="https://play.google.com/store/apps/details?id=com.sanuqriuka.android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4aa8ff" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#3ddc84" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#ff5a5a" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/><path fill="#ffc933" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/></svg><span><small>لأندرويد من</small>Google Play</span></a></li>
       <li data-for="ios"><a class="store" href="https://apps.apple.com/app/id6852560276"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>لآيفون وآيباد من</small>App Store</span></a></li>
+      <li data-for="apk"><a class="store" href="https://github.com/MashhorSoftware/sanuqriuka/releases/tag/app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M17.523 15.341a1 1 0 1 1 0-1.999 1 1 0 0 1 0 1.999m-11.046 0a1 1 0 1 1 0-1.999 1 1 0 0 1 0 1.999m11.405-6.02 1.997-3.459a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.244 13.853 7.851 12 7.851s-3.59.393-5.137 1.099L4.841 5.447a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.344-4.102-2.689-7.574-6.119-9.44"/></svg><span><small>أندرويد بدون المتجر</small>ملف <bdi>APK</bdi></span></a></li>
       <li data-for="windows"><a class="store" href="https://github.com/MashhorSoftware/sanuqriuka/releases/tag/app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#35b4f5" d="M0 3.4 9.8 2.1v9.4H0zM11 1.9 24 0v11.5H11zM0 12.6h9.8V22L0 20.6zM11 12.6h13V24l-13-1.8z"/></svg><span><small>للكمبيوتر</small>ويندوز 10 و11</span></a></li>
     </ul>
     <p class="free">مجاني، ويعمل دون إنترنت بعد تحميل الملفات.</p>
@@ -317,6 +318,7 @@
     <ul class="stores" id="stores2">
       <li data-for="android"><a class="store" href="https://play.google.com/store/apps/details?id=com.sanuqriuka.android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4aa8ff" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#3ddc84" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#ff5a5a" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/><path fill="#ffc933" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/></svg><span><small>لأندرويد من</small>Google Play</span></a></li>
       <li data-for="ios"><a class="store" href="https://apps.apple.com/app/id6852560276"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>لآيفون وآيباد من</small>App Store</span></a></li>
+      <li data-for="apk"><a class="store" href="https://github.com/MashhorSoftware/sanuqriuka/releases/tag/app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M17.523 15.341a1 1 0 1 1 0-1.999 1 1 0 0 1 0 1.999m-11.046 0a1 1 0 1 1 0-1.999 1 1 0 0 1 0 1.999m11.405-6.02 1.997-3.459a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.244 13.853 7.851 12 7.851s-3.59.393-5.137 1.099L4.841 5.447a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.344-4.102-2.689-7.574-6.119-9.44"/></svg><span><small>أندرويد بدون المتجر</small>ملف <bdi>APK</bdi></span></a></li>
       <li data-for="windows"><a class="store" href="https://github.com/MashhorSoftware/sanuqriuka/releases/tag/app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#35b4f5" d="M0 3.4 9.8 2.1v9.4H0zM11 1.9 24 0v11.5H11zM0 12.6h9.8V22L0 20.6zM11 12.6h13V24l-13-1.8z"/></svg><span><small>للكمبيوتر</small>ويندوز 10 و11</span></a></li>
     </ul>
     <details id="pc">
@@ -336,6 +338,20 @@
           <p><strong>لم تجد زر التشغيل؟</strong> بعض أجهزة ويندوز 11 تمنع البرامج غير الموقّعة تمامًا («التحكم الذكي في التطبيقات»). على هذه الأجهزة استخدم نسخة الجوال.</p>
       </div>
     </details>
+    <details id="apk">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M17.523 15.341a1 1 0 1 1 0-1.999 1 1 0 0 1 0 1.999m-11.046 0a1 1 0 1 1 0-1.999 1 1 0 0 1 0 1.999m11.405-6.02 1.997-3.459a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.244 13.853 7.851 12 7.851s-3.59.393-5.137 1.099L4.841 5.447a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.344-4.102-2.689-7.574-6.119-9.44"/></svg><span>خطوات التثبيت من ملف <bdi>APK</bdi></span></summary>
+      <div class="inside">
+          <p class="phoneNote" id="notAndroid" hidden>هذا الملف لجوالات أندرويد. افتح هذا الرابط من الجوال: <bdi>mashhorsoftware.github.io/sanuqriuka/?apk</bdi></p>
+          <p><strong>لمن هذا الملف؟</strong> لجوالات أندرويد التي لا يعمل عليها متجر <bdi>Google Play</bdi>. إن كان المتجر يعمل على جوالك، فنزّل التطبيق منه.</p>
+          <ol>
+            <li>نزّل الملف، نحو 60 ميجا، ثم افتحه.</li>
+            <li>قد يطلب الجوال إذنًا لتثبيت التطبيقات من المتصفح. اسمح به، ثم ارجع واضغط «تثبيت».</li>
+            <li>عند أول فتح ينزّل التطبيق صفحات المصحف ونماذج الاستماع، نحو 550 ميجا، مرة واحدة.</li>
+          </ol>
+          <p><strong>كيف تحدّثه؟</strong> عندما تصدر نسخة جديدة يظهر زر «تحديث» داخل التطبيق.</p>
+          <p><strong>أي الجوالات؟</strong> أندرويد 7 وما بعده، بمعالج 64 بت. ولا تنزّله إلا من هذه الصفحة.</p>
+      </div>
+    </details>
     <footer>
       <p>اختياري: يمكنك أن تساهم بصوتك في تطوير التطبيق، من الإعدادات.</p>
       <p>نفعنا الله به وإياكم والمسلمين، وجزاكم الله خيرًا.</p>
@@ -353,26 +369,38 @@
 (function () {
   var IOS_LISTENS = false; // true once the iPhone's 1.0.11 is out: a verse touched and heard
   var $ = function (id) { return document.getElementById(id); }, all = function (q) { return [].slice.call(document.querySelectorAll(q)); };
-  // the visitor's own device: its button first, in the light colour; none known: the three as they are
+  // the visitor's own device: its button first, in the light colour; none known: the four as they are
   var me = window.device;
-  var phone = me === 'android' || me === 'ios', pc = $('pc'), win = all('[data-for="windows"] .store');
+  var phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || me === 'ios', droid = /Android/i.test(navigator.userAgent);
+  var pc = $('pc'), apk = $('apk'), win = all('[data-for="windows"] .store'), file = all('[data-for="apk"] .store');
   all('[data-for="' + (me || '-') + '"]').forEach(function (li) { li.classList.add('mine'); li.parentNode.insertBefore(li, li.parentNode.firstChild); });
   if (me === 'ios' && !IOS_LISTENS) $('listen').hidden = true;
   $('fromPhone').hidden = !phone;
-  win.forEach(function (a) {
-    if (phone) a.href = '#pc'; // no use for the file on a phone: the steps
-    a.addEventListener('click', function () { // the file, and what to do with it
-      pc.open = true;
-      setTimeout(function () { pc.scrollIntoView({ block: 'center' }); }, 250);
+  $('notAndroid').hidden = droid;
+  function steps(links, box) { // the file, and what to do with it
+    links.forEach(function (a) {
+      a.addEventListener('click', function () {
+        box.open = true;
+        setTimeout(function () { box.scrollIntoView({ block: 'center' }); }, 250);
+      });
     });
-  });
+  }
+  steps(win, pc);
+  steps(file, apk);
+  // no use for the PC's file on a phone, nor for the APK on an iPhone: the steps alone
+  if (phone) win.forEach(function (a) { a.href = '#pc'; });
+  if (phone && !droid) file.forEach(function (a) { a.href = '#apk'; });
   all('a[href="#pc"]').forEach(function (a) { a.addEventListener('click', function () { pc.open = true; }); });
   if (location.hash === '#pc') pc.open = true;
 
-  // the newest PC version, whatever its number; not reached: the page of the files, as written above
-  if (!phone) fetch('https://api.github.com/repos/MashhorSoftware/sanuqriuka/releases/tags/app').then(function (r) { return r.json(); }).then(function (rel) {
-    var x = (rel.assets || []).filter(function (a) { return /^sanuqriuka-setup-[\d.]+\.exe$/.test(a.name); }).sort(function (p, q) { return q.id - p.id; })[0];
-    if (x) win.forEach(function (a) { a.href = x.browser_download_url; });
+  // the newest PC version and APK, whatever their number; not reached: the page of the files, as written above
+  fetch('https://api.github.com/repos/MashhorSoftware/sanuqriuka/releases/tags/app').then(function (r) { return r.json(); }).then(function (rel) {
+    function newest(name, links) {
+      var x = (rel.assets || []).filter(function (a) { return name.test(a.name); }).sort(function (p, q) { return q.id - p.id; })[0];
+      if (x) links.forEach(function (a) { a.href = x.browser_download_url; });
+    }
+    if (!phone) newest(/^sanuqriuka-setup-[\d.]+\.exe$/, win);
+    if (!phone || droid) newest(/^sanuqriuka-[\d.]+-arm64\.apk$/, file);
   }).catch(function () {});
 })();
 </script>
